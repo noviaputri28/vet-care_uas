@@ -67,11 +67,12 @@ class _PetListScreenState extends State<PetListScreen> {
   Widget build(BuildContext context) {
     final double bottomInset = MediaQuery.paddingOf(context).bottom;
     final bool keyboardVisible = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final double fabBottomPadding = bottomInset > 34 ? bottomInset - 18 : 16;
     return Scaffold(
       floatingActionButton: keyboardVisible
           ? null
           : Padding(
-              padding: EdgeInsets.only(bottom: bottomInset + 72),
+              padding: EdgeInsets.only(bottom: fabBottomPadding),
               child: NeumorphicIconButton(
                 icon: Icons.add_rounded,
                 filled: true,
@@ -93,7 +94,7 @@ class _PetListScreenState extends State<PetListScreen> {
               onRefresh: () => provider.loadData(showLoading: false),
               child: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: EdgeInsets.fromLTRB(24, 18, 24, bottomInset + 180),
+                padding: EdgeInsets.fromLTRB(24, 18, 24, bottomInset + 78),
                 children: <Widget>[
                   Text('DIREKTORI KLINIK', style: AppTextStyles.eyebrow),
                   const SizedBox(height: 8),
