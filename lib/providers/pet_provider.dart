@@ -52,7 +52,11 @@ class PetProvider extends ChangeNotifier {
           pet.petName.toLowerCase().contains(query) ||
           pet.ownerName.toLowerCase().contains(query);
       final bool matchesType =
-          _typeFilter == 'Semua' || pet.petType == _typeFilter;
+          _typeFilter == 'Semua' ||
+          (_typeFilter == PetModel.otherPetType
+              ? pet.petType == PetModel.otherPetType ||
+                    !PetModel.petTypes.contains(pet.petType)
+              : pet.petType == _typeFilter);
       return matchesQuery && matchesType;
     }).toList();
   }

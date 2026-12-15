@@ -25,12 +25,14 @@ class PetModel {
   final DateTime birthDate;
   final DateTime? createdAt;
 
+  static const String otherPetType = 'Lainnya';
+
   static const List<String> petTypes = <String>[
     'Kucing',
     'Anjing',
     'Kelinci',
     'Burung',
-    'Lainnya',
+    otherPetType,
   ];
 
   PetModel copyWith({

@@ -65,7 +65,23 @@ class _PetListScreenState extends State<PetListScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final double bottomInset = MediaQuery.paddingOf(context).bottom;
+    final bool keyboardVisible = MediaQuery.viewInsetsOf(context).bottom > 0;
     return Scaffold(
+      floatingActionButton: keyboardVisible
+          ? null
+          : Padding(
+              padding: EdgeInsets.only(bottom: bottomInset + 84),
+              child: NeumorphicIconButton(
+                icon: Icons.add_rounded,
+                filled: true,
+                size: 56,
+                iconSize: 26,
+                tooltip: 'Tambah pasien',
+                onPressed: () => context.push('/pets/form'),
+              ),
+            ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       body: SafeArea(
         bottom: false,
         child: Consumer<PetProvider>(
@@ -77,30 +93,11 @@ class _PetListScreenState extends State<PetListScreen> {
               onRefresh: () => provider.loadData(showLoading: false),
               child: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(24, 18, 24, 130),
+                padding: EdgeInsets.fromLTRB(24, 18, 24, bottomInset + 180),
                 children: <Widget>[
                   Text('DIREKTORI KLINIK', style: AppTextStyles.eyebrow),
                   const SizedBox(height: 8),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: <Widget>[
-                      Expanded(
-                        child: Text(
-                          'Data Pasien',
-                          style: AppTextStyles.pageTitle,
-                        ),
-                      ),
-                      NeumorphicIconButton(
-                        icon: Icons.add_rounded,
-                        filled: true,
-                        circular: false,
-                        size: 50,
-                        iconSize: 24,
-                        tooltip: 'Tambah pasien',
-                        onPressed: () => context.push('/pets/form'),
-                      ),
-                    ],
-                  ),
+                  Text('Data Pasien', style: AppTextStyles.pageTitle),
                   const SizedBox(height: 6),
                   Text(
                     'Cari hewan dan kelola data pemilik.',

@@ -28,6 +28,7 @@ class _PetFormScreenState extends State<PetFormScreen> {
   final TextEditingController _ownerPhone = TextEditingController();
   final TextEditingController _ownerAddress = TextEditingController();
   final TextEditingController _petName = TextEditingController();
+  final TextEditingController _customPetType = TextEditingController();
 
   PetModel? _pet;
   String? _petType;
@@ -53,6 +54,7 @@ class _PetFormScreenState extends State<PetFormScreen> {
     _ownerPhone.dispose();
     _ownerAddress.dispose();
     _petName.dispose();
+    _customPetType.dispose();
     super.dispose();
   }
 
@@ -76,13 +78,19 @@ class _PetFormScreenState extends State<PetFormScreen> {
       });
       return;
     }
+    final String petType = pet.petType.trim();
+    final bool isOtherType =
+        petType.isEmpty ||
+        petType == PetModel.otherPetType ||
+        !PetModel.petTypes.contains(petType);
     setState(() {
       _pet = pet;
       _ownerName.text = pet!.ownerName;
       _ownerPhone.text = pet.ownerPhone;
       _ownerAddress.text = pet.ownerAddress;
       _petName.text = pet.petName;
-      _petType = pet.petType;
+      _petType = isOtherType ? PetModel.otherPetType : petType;
+      _customPetType.text = isOtherType ? petType : '';
       _birthDate = pet.birthDate;
       _isLoadingPet = false;
       _petNotFound = false;
@@ -104,13 +112,17 @@ class _PetFormScreenState extends State<PetFormScreen> {
     }
     setState(() => _isSaving = true);
     final PetProvider provider = context.read<PetProvider>();
+    final String? selectedType = _petType;
+    final String petType = selectedType == PetModel.otherPetType
+        ? _customPetType.text.trim()
+        : selectedType ?? '';
     final PetModel pet = PetModel(
       id: _pet?.id,
       ownerName: _ownerName.text.trim(),
       ownerPhone: _ownerPhone.text.trim(),
       ownerAddress: _ownerAddress.text.trim(),
       petName: _petName.text.trim(),
-      petType: _petType!,
+      petType: petType,
       birthDate: _birthDate!,
       createdAt: _pet?.createdAt,
     );
@@ -293,6 +305,34 @@ class _PetFormScreenState extends State<PetFormScreen> {
                                   return null;
                                 },
                               ),
+                              if (_petType ==
+                                  PetModel.otherPetType) ...<Widget>[
+                                const SizedBox(height: 16),
+                                AppFormField(
+                                  controller: _customPetType,
+                                  label: 'Jenis hewan lainnya',
+                                  hint: 'Contoh: Hamster, Iguana, Kura-kura',
+                                  required: true,
+                                  textCapitalization: TextCapitalization.words,
+                                  textInputAction: TextInputAction.next,
+                                  inputFormatters: <TextInputFormatter>[
+                                    LengthLimitingTextInputFormatter(30),
+                                  ],
+                                  validator: (String? value) {
+                                    if (_petType != PetModel.otherPetType) {
+                                      return null;
+                                    }
+                                    final String type = (value ?? '').trim();
+                                    if (type.isEmpty) {
+                                      return 'Jenis hewan wajib diisi.';
+                                    }
+                                    if (type.length < 2) {
+                                      return 'Jenis hewan terlalu singkat.';
+                                    }
+                                    return null;
+                                  },
+                                ),
+                              ],
                               const SizedBox(height: 16),
                               AppDateField(
                                 label: 'Tanggal lahir',
