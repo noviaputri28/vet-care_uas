@@ -71,7 +71,7 @@ class _PetListScreenState extends State<PetListScreen> {
       floatingActionButton: keyboardVisible
           ? null
           : Padding(
-              padding: EdgeInsets.only(bottom: bottomInset + 84),
+              padding: EdgeInsets.only(bottom: bottomInset + 72),
               child: NeumorphicIconButton(
                 icon: Icons.add_rounded,
                 filled: true,
