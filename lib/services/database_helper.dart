@@ -13,8 +13,9 @@ class DatabaseHelper {
 
   static final DatabaseHelper instance = DatabaseHelper._();
 
-  /// Ubah ke `false` bila ingin mulai dengan database kosong saat demo.
-  static const bool kSeedDemoData = true;
+  /// Database dimulai kosong agar alur pengujian dan demo berjalan dari
+  /// kondisi awal (empty state).
+  static const bool kSeedDemoData = false;
 
   static const String _dbName = 'vetcare.db';
   static const int _dbVersion = 1;

@@ -115,7 +115,7 @@ test/
 - `appointments` - relasi ke `pets`, tanggal, slot, jenis kunjungan, keluhan, status.
 - `medical_records` - relasi ke `pets`, tanggal periksa, keluhan, diagnosis, catatan, jenis & tanggal vaksin.
 
-Foreign key memakai `ON DELETE CASCADE`. Data demo (6 hewan dan 3 janji temu hari ini) otomatis di-*seed* saat pertama kali aplikasi dijalankan. Untuk memulai dengan database kosong, ubah `kSeedDemoData` menjadi `false` di `lib/services/database_helper.dart`.
+Foreign key memakai `ON DELETE CASCADE`. Pada instalasi pertama aplikasi dimulai dengan database kosong (*empty state*) agar alur demo dan pengujian berjalan dari kondisi awal.
 
 ## Cara Menjalankan Aplikasi
 
@@ -135,7 +135,7 @@ flutter run
 Saat pertama kali dijalankan:
 
 1. Izinkan permintaan notifikasi (Android 13+) agar pengingat vaksin dapat tampil.
-2. Database SQLite dan data demo dibuat otomatis.
+2. Database SQLite dibuat otomatis dalam kondisi kosong.
 3. Aplikasi siap digunakan secara offline.
 
 ### Build APK Release
@@ -171,7 +171,9 @@ flutter test test\screenshot_generator_test.dart
 
 Test ini merender layar aplikasi dengan data demo tanpa SQLite, memuat font Inter dan Material Icons, lalu menulis enam gambar ke folder `screenshots/`.
 
-## Data Demo
+## Data Contoh pada Screenshot
+
+Data berikut hanya digunakan oleh generator screenshot; database aplikasi tetap kosong saat instalasi pertama.
 
 | Hewan | Jenis | Pemilik | Jadwal Hari Ini |
 | :--- | :--- | :--- | :--- |
