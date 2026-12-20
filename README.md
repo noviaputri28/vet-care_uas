@@ -1,4 +1,14 @@
-# VetCare — Aplikasi Klinik Hewan
+<h1 align="center">VetCare</h1>
+
+<p align="center">
+  Aplikasi Android untuk mengelola pasien, janji temu, pemeriksaan, dan pengingat vaksin klinik hewan.
+</p>
+
+<p align="center">
+  <a href="https://github.com/noviaputri28/vet-care_uas/releases/latest/download/app-release.apk">
+    <img src="https://img.shields.io/badge/Download-APK%20v1.0.0-315744?style=for-the-badge&logo=android&logoColor=white" alt="Download APK VetCare v1.0.0" />
+  </a>
+</p>
 
 | Informasi | Keterangan |
 | --- | --- |
@@ -13,6 +23,17 @@
 ## Tentang aplikasi
 
 VetCare adalah aplikasi Flutter untuk membantu operasional klinik hewan. Aplikasi mengelola data pemilik dan hewan, janji temu, catatan pemeriksaan, serta riwayat dan pengingat vaksin. Data disimpan di SQLite pada perangkat, sehingga fitur utama dapat digunakan tanpa koneksi internet.
+
+## Unduh dan instal
+
+**[Unduh VetCare v1.0.0 untuk Android](https://github.com/noviaputri28/vet-care_uas/releases/latest/download/app-release.apk)**
+
+1. Ketuk tombol **Download APK** di bagian atas README.
+2. Buka file `app-release.apk` setelah selesai diunduh.
+3. Jika Android meminta izin, izinkan browser memasang aplikasi dari sumber ini.
+4. Ketuk **Install**.
+
+Jika tombol unduh tidak langsung memulai unduhan, buka [halaman GitHub Releases](https://github.com/noviaputri28/vet-care_uas/releases/latest) dan ketuk `app-release.apk` pada daftar aset.
 
 ## Fitur
 
