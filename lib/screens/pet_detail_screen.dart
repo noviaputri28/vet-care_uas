@@ -139,9 +139,10 @@ class _PetDetailScreenState extends State<PetDetailScreen> {
             }
 
             final NextVaccineInfo? next = provider.nextVaccineForPet(pet);
-            final List<MedicalRecordModel> records = provider.recordsForPet(
-              pet.id!,
-            );
+            final List<MedicalRecordModel> records = provider
+                .recordsForPet(pet.id!)
+                .reversed
+                .toList();
             final AgeInfo age = ClinicBusinessLogic.ageFromBirthDate(
               pet.birthDate,
             );
