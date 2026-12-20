@@ -1,189 +1,133 @@
-# VetCare - Aplikasi Janji Temu Klinik Hewan
+# VetCare — Aplikasi Klinik Hewan
 
-| Identitas | Keterangan |
-| :--- | :--- |
-| **Nama Mahasiswa** | [Nama Lengkap] |
-| **NIM** | [NIM] |
-| **Mata Kuliah** | Pemrograman Mobile (`SI23P0704`) |
+| Informasi | Keterangan |
+| --- | --- |
+| **Nama aplikasi** | VetCare — Janji Temu Klinik Hewan |
+| **Mahasiswa** | Putu Novia Putri Wijayanti |
+| **NIM** | 2401010049 |
+| **Mata kuliah** | Pemrograman Mobile (`SI23P0704`) |
 | **Kelas** | SI PAGI 2 (Kelas B) |
-| **Dosen Pengampu** | Ida Bagus Kresna Sudiatmika, S.Kom., M.T. |
+| **Dosen pengampu** | Ida Bagus Kresna Sudiatmika, S.Kom., M.T. |
 | **Platform** | Android |
 
-> Ganti `[Nama Lengkap]` dan `[NIM]` dengan data mahasiswa sebelum dikumpulkan.
+## Tentang aplikasi
 
-## Deskripsi Aplikasi
-
-**VetCare** adalah aplikasi mobile berbasis Flutter untuk membantu staf administrasi dan dokter hewan mengelola operasional klinik hewan: pendaftaran pemilik dan hewan, penjadwalan janji temu berbasis slot waktu, pencatatan rekam medis dan vaksinasi, serta perhitungan jadwal vaksin berikutnya secara otomatis. Seluruh data disimpan secara lokal di perangkat (*offline-first*) menggunakan SQLite, sehingga aplikasi tetap berfungsi tanpa koneksi internet.
+VetCare adalah aplikasi Flutter untuk membantu operasional klinik hewan. Aplikasi mengelola data pemilik dan hewan, janji temu, catatan pemeriksaan, serta riwayat dan pengingat vaksin. Data disimpan di SQLite pada perangkat, sehingga fitur utama dapat digunakan tanpa koneksi internet.
 
 ## Fitur
 
-### Fitur Wajib
+- Kelola data pemilik dan hewan: tambah, lihat, ubah, dan hapus; umur hewan dihitung dari tanggal lahir.
+- Cari pasien berdasarkan nama hewan atau pemilik, dan filter berdasarkan jenis hewan.
+- Pesan dan jadwalkan ulang janji temu dengan pilihan tanggal dan slot waktu.
+- Lihat janji temu hari ini, lalu ubah status menjadi `Terjadwal`, `Selesai`, atau `Dibatalkan`, maupun hapus janji temu.
+- Catat pemeriksaan, keluhan, diagnosis, catatan dokter, jenis vaksin, dan tanggal aktual vaksin.
+- Hitung jadwal vaksin berikutnya dan tampilkan pengingat berstatus `Segera` atau `Terlambat`.
+- Jadwalkan notifikasi lokal vaksin pukul 09.00 pada tanggal vaksin berikutnya dan kirim notifikasi uji.
 
-1. **Manajemen Data Pemilik & Hewan (CRUD)** - tambah, lihat, ubah, dan hapus data pemilik (nama, nomor telepon, alamat) beserta hewan peliharaan (nama, jenis, tanggal lahir). Usia hewan dihitung otomatis dari tanggal lahir.
-2. **Pemesanan Janji Temu dengan Slot Waktu** - memilih hewan dan tanggal kunjungan, menampilkan 18 slot operasional secara dinamis, serta mengunci slot yang sudah terisi agar tidak terjadi *double booking*.
-3. **Catatan Pemeriksaan & Vaksin per Hewan** - mencatat keluhan, diagnosis, catatan dokter, jenis vaksin (Dosis 1/2/3/Booster), dan tanggal aktual pemberian vaksin.
-4. **Jadwal Vaksin Berikutnya per Hewan** - tanggal dan jenis vaksin berikutnya dihitung otomatis dan ditampilkan pada profil hewan serta daftar pengingat.
-5. **Daftar Janji Temu Hari Ini** - ringkasan dan daftar janji temu hari ini di halaman utama, diurutkan berdasarkan jam slot terawal, lengkap dengan status.
-6. **Pengubahan Status & Penghapusan Janji Temu** - status `Terjadwal`, `Selesai`, atau `Dibatalkan`, serta hapus janji temu dengan konfirmasi.
-
-### Fitur Bonus & Pengembangan
-
-- **Notifikasi lokal jadwal vaksin** (`flutter_local_notifications`) yang dijadwalkan otomatis saat catatan vaksin disimpan (pukul 09.00 pada tanggal vaksin berikutnya), termasuk tombol **Uji notifikasi sekarang**.
-- **Reschedule janji temu** melalui halaman booking dengan data yang sudah terisi.
-- **Alamat pemilik** pada form dan detail hewan.
-- **Filter jenis hewan** (Kucing, Anjing, Kelinci, Burung, Lainnya) dan **pencarian** berdasarkan nama hewan atau pemilik.
-- **Pengingat vaksin** dengan penanda `Segera` (<= 7 hari) dan `Terlambat`.
-
-## Tangkapan Layar
-
-<p align="center">
-  <img src="screenshots/01-beranda.png" width="31%" alt="Halaman Beranda" />
-  <img src="screenshots/02-data-pasien.png" width="31%" alt="Halaman Data Pasien" />
-  <img src="screenshots/03-detail-hewan.png" width="31%" alt="Halaman Detail Hewan" />
-</p>
-<p align="center">
-  <img src="screenshots/04-booking-janji-temu.png" width="31%" alt="Halaman Booking Janji Temu" />
-  <img src="screenshots/05-form-pasien.png" width="31%" alt="Halaman Form Pasien" />
-  <img src="screenshots/06-catatan-pemeriksaan.png" width="31%" alt="Halaman Catatan Pemeriksaan" />
-</p>
-
-## Aturan Bisnis
-
-Seluruh konstanta aturan bisnis terpusat di `lib/services/clinic_business_logic.dart` agar mudah ditemukan dan diubah saat demo.
-
-### Slot Waktu Klinik
+## Aturan klinik
 
 | Aturan | Nilai |
-| :--- | :--- |
-| Jam operasional | 09.00 - 15.00 |
-| Durasi per slot | 20 menit |
-| Jumlah slot per hari | **18 slot** (`09:00` s.d. `14:40`) |
-| Kapasitas per slot | 1 janji temu |
+| --- | --- |
+| Jam operasional | 09.00–15.00 |
+| Durasi slot | 20 menit |
+| Slot per hari | 18, dari 09:00 sampai 14:40 |
+| Kapasitas | 1 janji temu per slot |
+| Dosis 1 ke Dosis 2 | 21 hari setelah tanggal vaksin aktual |
+| Dosis 2 ke Dosis 3 | 21 hari setelah tanggal vaksin aktual |
+| Dosis 3 ke Booster | 365 hari setelah tanggal vaksin aktual |
+| Booster berikutnya | 365 hari setelah booster terakhir |
 
-- Slot yang sudah dipesan pada tanggal terpilih berstatus terkunci dan tidak dapat dipilih. Janji temu berstatus `Dibatalkan` tidak mengunci slot.
-- Tanggal booking yang dapat dipilih adalah hari ini sampai 365 hari ke depan (saat reschedule, tanggal appointment lama tetap dapat dipertahankan).
-- Tanggal pemeriksaan dan tanggal lahir hewan tidak boleh melebihi hari ini.
+Janji temu yang dibatalkan tidak mengunci slot. Logika dan konstanta aturan bisnis berada di [`clinic_business_logic.dart`](lib/services/clinic_business_logic.dart).
 
-### Penjadwalan Vaksin
+## Tampilan aplikasi
 
-| Vaksin Terakhir | Vaksin Berikutnya | Interval |
-| :--- | :--- | :--- |
-| Dosis 1 | Dosis 2 | +21 hari |
-| Dosis 2 | Dosis 3 | +21 hari |
-| Dosis 3 | Booster | +365 hari |
-| Booster | Booster berikutnya | +365 hari |
+<p align="center">
+  <img src="screenshots/01-beranda.png" width="31%" alt="Beranda VetCare" />
+  <img src="screenshots/02-data-pasien.png" width="31%" alt="Daftar pasien" />
+  <img src="screenshots/03-detail-hewan.png" width="31%" alt="Detail hewan dan vaksin" />
+</p>
+<p align="center">
+  <img src="screenshots/04-booking-janji-temu.png" width="31%" alt="Pemesanan janji temu" />
+  <img src="screenshots/05-form-pasien.png" width="31%" alt="Form data pasien" />
+  <img src="screenshots/06-catatan-pemeriksaan.png" width="31%" alt="Catatan pemeriksaan" />
+</p>
 
-- Jadwal berikutnya **selalu dihitung dari tanggal vaksin aktual** (`vaccineDate`), bukan tanggal rencana.
-- Jika hewan memiliki beberapa catatan vaksin, acuan yang dipakai adalah catatan dengan tanggal pemberian terbaru.
-- Pengingat berstatus `Segera` bila jaraknya <= 7 hari dan `Terlambat` bila tanggalnya sudah lewat.
+## Teknologi
 
-## Arsitektur & Teknologi
+- Flutter dan Dart
+- Provider untuk state management
+- `go_router` untuk navigasi tiga tab: Beranda, Booking, dan Pasien
+- SQLite melalui `sqflite` untuk penyimpanan lokal
+- `flutter_local_notifications`, `timezone`, dan `flutter_timezone` untuk notifikasi
+- `intl` dengan locale Indonesia (`id_ID`)
+- Font Inter dan komponen UI bergaya neumorphism
 
-- **Framework:** Flutter (stable) dengan Dart 3
-- **State management:** `provider` (`ChangeNotifier`)
-- **Navigasi:** `go_router` dengan `StatefulShellRoute.indexedStack` (3 tab: Beranda, Booking, Pasien)
-- **Penyimpanan lokal:** `sqflite` + `path`
-- **Notifikasi lokal:** `flutter_local_notifications`, `timezone`, `flutter_timezone`
-- **Format tanggal:** `intl` dengan locale `id_ID`
-- **UI:** `material_ui`, font Inter, komponen neumorphism, dan *floating pill navigation*
-
-### Struktur Folder
+## Struktur proyek
 
 ```text
 lib/
-├── main.dart                       # Entry point, inisialisasi DB, provider, notifikasi, router
-├── models/                         # Pet, Appointment, MedicalRecord (fromMap/toMap/fromJson/toJson)
-├── services/
-│   ├── clinic_business_logic.dart  # Slot waktu, jadwal vaksin, usia, pengingat
-│   ├── database_helper.dart        # Konfigurasi & query SQLite
-│   └── notification_service.dart   # Notifikasi lokal jadwal vaksin
-├── providers/                      # PetProvider, AppointmentProvider
-├── screens/                        # Beranda, daftar pasien, form pasien, detail hewan,
-│                                   # form rekam medis, booking janji temu
-├── router/                         # Konfigurasi go_router dan shell navigasi
-├── theme/                          # Warna, tipografi, dan tema Material 3
-├── utils/                          # Helper tanggal dan formatter
-└── widgets/                        # Kartu, input, kalender, grid slot, state views, dll.
+├── main.dart
+├── models/       # Model pasien, janji temu, dan rekam medis
+├── providers/    # State data pasien dan janji temu
+├── router/       # Rute dan navigasi aplikasi
+├── screens/      # Beranda, booking, pasien, detail, dan formulir
+├── services/     # Database, aturan bisnis, dan notifikasi
+├── theme/        # Warna, tipografi, dan tema aplikasi
+├── utils/        # Format tanggal dan helper
+└── widgets/      # Komponen UI yang digunakan ulang
+
 test/
-├── clinic_business_logic_test.dart # 20 unit test aturan bisnis
-└── screenshot_generator_test.dart  # Generator screenshot dengan data demo
+├── clinic_business_logic_test.dart
+└── screenshot_generator_test.dart
 ```
 
-### Skema Database
+Database memiliki tabel `pets`, `appointments`, dan `medical_records`. Instalasi baru dimulai dengan database kosong; data contoh untuk screenshot hanya dibuat oleh generator screenshot.
 
-- `pets` - data hewan dan pemilik (nama pemilik, telepon, alamat, nama hewan, jenis, tanggal lahir).
-- `appointments` - relasi ke `pets`, tanggal, slot, jenis kunjungan, keluhan, status.
-- `medical_records` - relasi ke `pets`, tanggal periksa, keluhan, diagnosis, catatan, jenis & tanggal vaksin.
-
-Foreign key memakai `ON DELETE CASCADE`. Pada instalasi pertama aplikasi dimulai dengan database kosong (*empty state*) agar alur demo dan pengujian berjalan dari kondisi awal.
-
-## Cara Menjalankan Aplikasi
+## Menjalankan aplikasi
 
 ### Prasyarat
 
-- Flutter SDK stable (proyek diuji dengan Flutter 3.50.1 / Dart 3.14.0)
-- Android SDK dengan **compileSdk 37** dan JDK yang kompatibel
-- Perangkat Android atau emulator (Android 8.0+)
+- Flutter SDK dengan Dart yang memenuhi batas SDK proyek (`^3.14.0`)
+- Android SDK, termasuk Android SDK Platform 37 (nilai `compileSdk` proyek)
+- JDK 17
+- Emulator Android atau perangkat Android
 
-### Langkah
+### Jalankan di emulator/perangkat
 
 ```bash
 flutter pub get
 flutter run
 ```
 
-Saat pertama kali dijalankan:
+Pada Android 13 ke atas, izinkan notifikasi agar pengingat vaksin dapat ditampilkan.
 
-1. Izinkan permintaan notifikasi (Android 13+) agar pengingat vaksin dapat tampil.
-2. Database SQLite dibuat otomatis dalam kondisi kosong.
-3. Aplikasi siap digunakan secara offline.
-
-### Build APK Release
+### Buat APK
 
 ```bash
 flutter build apk --release
 ```
 
-Hasil build: `build/app/outputs/flutter-apk/app-release.apk` (sekitar 52 MB). File APK inilah yang dikumpulkan sebagai deliverables.
+APK dibuat di `build/app/outputs/flutter-apk/app-release.apk`. Konfigurasi Gradle proyek saat ini menandatangani varian release dengan debug signing config; siapkan konfigurasi signing release tersendiri sebelum distribusi publik.
 
 ## Pengujian
 
-```bash
-flutter analyze   # No issues found
-flutter test      # 21 test lulus
-```
-
-Cakupan pengujian pada `test/clinic_business_logic_test.dart` (20 test):
-
-- Jumlah dan rentang 18 slot waktu.
-- Validasi slot terisi.
-- Rantai jadwal vaksin Dosis 1 -> Dosis 2 -> Dosis 3 -> Booster.
-- Pemilihan riwayat vaksin terbaru.
-- Perhitungan usia hewan (termasuk bayi dan kasus belum berulang tahun).
-- Batas pengingat 7 hari dan status terlambat.
-- Seluruh contoh uji wajib PRD Test 1-5, termasuk kasus tahun kabisat 2028.
-
-### Regenerasi Screenshot
+Jalankan pemeriksaan berikut dari root proyek:
 
 ```bash
-flutter test test\screenshot_generator_test.dart
+flutter analyze
+flutter test
 ```
 
-Test ini merender layar aplikasi dengan data demo tanpa SQLite, memuat font Inter dan Material Icons, lalu menulis enam gambar ke folder `screenshots/`.
+`clinic_business_logic_test.dart` berisi 20 unit test, termasuk skenario jumlah slot, konflik slot, urutan vaksin, perhitungan umur, pengingat, dan contoh wajib pada PRD. `screenshot_generator_test.dart` berisi widget test yang menghasilkan enam gambar screenshot ke folder `screenshots/`.
 
-## Data Contoh pada Screenshot
+Untuk menjalankan generator screenshot saja:
 
-Data berikut hanya digunakan oleh generator screenshot; database aplikasi tetap kosong saat instalasi pertama.
+```bash
+flutter test test/screenshot_generator_test.dart
+```
 
-| Hewan | Jenis | Pemilik | Jadwal Hari Ini |
-| :--- | :--- | :--- | :--- |
-| Milo | Kucing | Nadia Putri | 09:00 - Terjadwal |
-| Luna | Anjing | Raka Pratama | 10:20 - Selesai |
-| Babu | Kelinci | Dina Rahma | 13:40 - Terjadwal |
-| Ciko | Anjing | Sari Wulandari | - |
-| Kiko | Kucing | Bima Saputra | - |
-| Piko | Burung | Ayu Lestari | - |
+Panduan uji manual tersedia di [`rencana_uji_manual_t1_vet_care.md`](rencana_uji_manual_t1_vet_care.md). Skenario end-to-end juga didokumentasikan di [`alur_pengujian_otomatis_aplikasi_agent_test_flow.md`](alur_pengujian_otomatis_aplikasi_agent_test_flow.md).
 
-## Video Demo
+## Video demo
 
-[Link video demo (3-5 menit)](https://example.com) - ganti dengan tautan video demonstrasi seluruh fitur wajib.
+Tambahkan tautan video demo berdurasi 3–5 menit di sini setelah video diunggah. Demo sebaiknya mencakup CRUD pasien, booking dan validasi slot, janji temu hari ini, catatan pemeriksaan/vaksin, serta jadwal vaksin otomatis.
