@@ -171,109 +171,7 @@ class _BookingScreenState extends State<BookingScreen> {
       isScrollControlled: true,
       backgroundColor: AppColors.card,
       builder: (BuildContext sheetContext) {
-        return SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxHeight: MediaQuery.sizeOf(sheetContext).height * 0.7,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Row(
-                    children: <Widget>[
-                      Text(
-                        'Pilih pasien hewan',
-                        style: AppTextStyles.sectionTitle,
-                      ),
-                      const Spacer(),
-                      NeumorphicIconButton(
-                        icon: Icons.close_rounded,
-                        size: 36,
-                        iconSize: 18,
-                        onPressed: () => Navigator.of(sheetContext).pop(),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    'Hanya hewan terdaftar yang dapat dijadwalkan.',
-                    style: AppTextStyles.body,
-                  ),
-                  const SizedBox(height: 14),
-                  Flexible(
-                    child: ListView.separated(
-                      shrinkWrap: true,
-                      itemCount: pets.length,
-                      separatorBuilder: (_, _) => const SizedBox(height: 10),
-                      itemBuilder: (BuildContext context, int index) {
-                        final PetModel pet = pets[index];
-                        final bool selected = pet.id == _selectedPetId;
-                        return NeumorphicCard(
-                          padding: const EdgeInsets.all(12),
-                          onTap: () => Navigator.of(sheetContext).pop(pet.id),
-                          child: Row(
-                            children: <Widget>[
-                              Container(
-                                width: 42,
-                                height: 42,
-                                decoration: BoxDecoration(
-                                  color: AppColors.sageTint,
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: Icon(
-                                  Icons.pets_rounded,
-                                  size: 20,
-                                  color: selected
-                                      ? AppColors.primary
-                                      : AppColors.primarySoft,
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    Text(
-                                      pet.petName,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: AppTextStyles.cardTitle,
-                                    ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      '${pet.petType} · ${pet.ownerName}',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: AppTextStyles.small,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Icon(
-                                selected
-                                    ? Icons.check_circle_rounded
-                                    : Icons.chevron_right_rounded,
-                                size: selected ? 22 : 20,
-                                color: selected
-                                    ? AppColors.primary
-                                    : AppColors.textSecondary,
-                              ),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
+        return _PatientPickerSheet(pets: pets, selectedPetId: _selectedPetId);
       },
     );
     if (petId == null || !mounted) {
@@ -635,6 +533,192 @@ class _BookingScreenState extends State<BookingScreen> {
             else
               ..._buildForm(petProvider),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PatientPickerSheet extends StatefulWidget {
+  const _PatientPickerSheet({required this.pets, required this.selectedPetId});
+
+  final List<PetModel> pets;
+  final int? selectedPetId;
+
+  @override
+  State<_PatientPickerSheet> createState() => _PatientPickerSheetState();
+}
+
+class _PatientPickerSheetState extends State<_PatientPickerSheet> {
+  final TextEditingController _searchController = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  List<PetModel> get _filteredPets {
+    final String query = _query.trim().toLowerCase();
+    if (query.isEmpty) {
+      return widget.pets;
+    }
+    return widget.pets
+        .where(
+          (PetModel pet) =>
+              pet.petName.toLowerCase().contains(query) ||
+              pet.ownerName.toLowerCase().contains(query),
+        )
+        .toList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final List<PetModel> pets = _filteredPets;
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(context).height * 0.7,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Row(
+                  children: <Widget>[
+                    Text(
+                      'Pilih pasien hewan',
+                      style: AppTextStyles.sectionTitle,
+                    ),
+                    const Spacer(),
+                    NeumorphicIconButton(
+                      icon: Icons.close_rounded,
+                      size: 36,
+                      iconSize: 18,
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Hanya hewan terdaftar yang dapat dijadwalkan.',
+                  style: AppTextStyles.body,
+                ),
+                const SizedBox(height: 12),
+                AppSearchField(
+                  controller: _searchController,
+                  hint: 'Cari nama hewan atau pemilik',
+                  onChanged: (String value) {
+                    setState(() => _query = value);
+                  },
+                ),
+                const SizedBox(height: 12),
+                if (pets.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 22),
+                    child: Center(
+                      child: Column(
+                        children: <Widget>[
+                          const Icon(
+                            Icons.search_off_rounded,
+                            size: 34,
+                            color: AppColors.textSecondary,
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            'Pasien tidak ditemukan',
+                            style: AppTextStyles.cardTitle,
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            'Coba cari dengan nama hewan atau pemilik lain.',
+                            style: AppTextStyles.body,
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                else
+                  Flexible(
+                    child: ListView.separated(
+                      shrinkWrap: true,
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
+                      itemCount: pets.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 10),
+                      itemBuilder: (BuildContext context, int index) {
+                        final PetModel pet = pets[index];
+                        final bool selected = pet.id == widget.selectedPetId;
+                        return NeumorphicCard(
+                          padding: const EdgeInsets.all(12),
+                          onTap: () => Navigator.of(context).pop(pet.id),
+                          child: Row(
+                            children: <Widget>[
+                              Container(
+                                width: 42,
+                                height: 42,
+                                decoration: BoxDecoration(
+                                  color: AppColors.sageTint,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Icon(
+                                  Icons.pets_rounded,
+                                  size: 20,
+                                  color: selected
+                                      ? AppColors.primary
+                                      : AppColors.primarySoft,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                    Text(
+                                      pet.petName,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: AppTextStyles.cardTitle,
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      '${pet.petType} · ${pet.ownerName}',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: AppTextStyles.small,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Icon(
+                                selected
+                                    ? Icons.check_circle_rounded
+                                    : Icons.chevron_right_rounded,
+                                size: selected ? 22 : 20,
+                                color: selected
+                                    ? AppColors.primary
+                                    : AppColors.textSecondary,
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+              ],
+            ),
+          ),
         ),
       ),
     );

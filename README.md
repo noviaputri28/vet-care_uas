@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/images/vetcare_logo.png" width="108" alt="Logo VetCare" />
+</p>
+
 <h1 align="center">VetCare</h1>
 
 <p align="center">

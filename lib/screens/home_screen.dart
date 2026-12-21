@@ -15,6 +15,7 @@ import '../widgets/state_views.dart';
 import '../widgets/status_badge.dart';
 import '../widgets/vaccine_banner.dart';
 import '../widgets/vaccine_reminder_carousel.dart';
+import '../widgets/vetcare_logo.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -286,19 +287,7 @@ class HomeScreen extends StatelessWidget {
                     children: <Widget>[
                       Row(
                         children: <Widget>[
-                          Container(
-                            width: 46,
-                            height: 46,
-                            decoration: BoxDecoration(
-                              color: AppColors.primary,
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                            child: const Icon(
-                              Icons.pets_rounded,
-                              color: AppColors.white,
-                              size: 24,
-                            ),
-                          ),
+                          const VetCareLogo(size: 46, borderRadius: 14),
                           const SizedBox(width: 12),
                           Text(
                             'VetCare',

@@ -3,6 +3,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../theme/app_colors.dart';
 import '../utils/formatters.dart';
 import 'clinic_business_logic.dart';
 
@@ -37,7 +38,7 @@ class NotificationService {
         // Gunakan zona waktu bawaan bila platform tidak menyediakannya.
       }
       const InitializationSettings settings = InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        android: AndroidInitializationSettings('@drawable/ic_notification'),
       );
       await _plugin.initialize(settings: settings);
       _initialized = true;
@@ -66,6 +67,7 @@ class NotificationService {
       channelDescription: _channelDescription,
       importance: Importance.high,
       priority: Priority.high,
+      color: AppColors.primary,
     ),
   );
 
