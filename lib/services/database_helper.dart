@@ -13,10 +13,6 @@ class DatabaseHelper {
 
   static final DatabaseHelper instance = DatabaseHelper._();
 
-  /// Database dimulai kosong agar alur pengujian dan demo berjalan dari
-  /// kondisi awal (empty state).
-  static const bool kSeedDemoData = false;
-
   static const String _dbName = 'vetcare.db';
   static const int _dbVersion = 1;
 
@@ -36,9 +32,6 @@ class DatabaseHelper {
       },
       onCreate: (Database db, int version) async {
         await _createTables(db);
-        if (kSeedDemoData) {
-          await _seedDemoData(db);
-        }
       },
     );
   }
@@ -91,180 +84,6 @@ class DatabaseHelper {
     );
     await db.execute(
       'CREATE INDEX idx_records_pet ON medical_records (pet_id)',
-    );
-  }
-
-  Future<void> _seedDemoData(Database db) async {
-    final DateTime now = DateTime.now();
-    final DateTime today = dateOnly(now);
-
-    Future<int> addPet({
-      required String ownerName,
-      required String ownerPhone,
-      required String ownerAddress,
-      required String petName,
-      required String petType,
-      required DateTime birthDate,
-    }) {
-      return db.insert('pets', <String, Object?>{
-        'owner_name': ownerName,
-        'owner_phone': ownerPhone,
-        'owner_address': ownerAddress,
-        'pet_name': petName,
-        'pet_type': petType,
-        'birth_date': isoDate(birthDate),
-        'created_at': now.toIso8601String(),
-      });
-    }
-
-    final int miloId = await addPet(
-      ownerName: 'Nadia Putri',
-      ownerPhone: '081234567810',
-      ownerAddress: 'Jl. Melati No. 18, Bandung',
-      petName: 'Milo',
-      petType: 'Kucing',
-      birthDate: DateTime(2024, 9, 4),
-    );
-    final int lunaId = await addPet(
-      ownerName: 'Raka Pratama',
-      ownerPhone: '081324567822',
-      ownerAddress: 'Jl. Kenanga No. 7, Bandung',
-      petName: 'Luna',
-      petType: 'Anjing',
-      birthDate: DateTime(2022, 5, 10),
-    );
-    final int babuId = await addPet(
-      ownerName: 'Dina Rahma',
-      ownerPhone: '085735678400',
-      ownerAddress: 'Jl. Anggrek No. 22, Cimahi',
-      petName: 'Babu',
-      petType: 'Kelinci',
-      birthDate: DateTime(2025, 1, 20),
-    );
-    final int cikoId = await addPet(
-      ownerName: 'Sari Wulandari',
-      ownerPhone: '081298765432',
-      ownerAddress: 'Jl. Mawar No. 3, Bandung',
-      petName: 'Ciko',
-      petType: 'Anjing',
-      birthDate: DateTime(2023, 3, 15),
-    );
-    final int kikoId = await addPet(
-      ownerName: 'Bima Saputra',
-      ownerPhone: '082145678901',
-      ownerAddress: 'Jl. Dahlia No. 9, Bandung',
-      petName: 'Kiko',
-      petType: 'Kucing',
-      birthDate: DateTime(2024, 11, 2),
-    );
-    final int pikoId = await addPet(
-      ownerName: 'Ayu Lestari',
-      ownerPhone: '085712345678',
-      ownerAddress: 'Jl. Flamboyan No. 5, Bandung',
-      petName: 'Piko',
-      petType: 'Burung',
-      birthDate: DateTime(2025, 6, 12),
-    );
-    // Kiko sengaja tidak memiliki riwayat vaksin agar status "Belum ada"
-    // tetap dapat didemonstrasikan.
-    assert(kikoId > 0);
-
-    Future<void> addAppointment({
-      required int petId,
-      required String slot,
-      required String visitType,
-      required String complaint,
-      required String status,
-    }) {
-      return db.insert('appointments', <String, Object?>{
-        'pet_id': petId,
-        'appointment_date': isoDate(today),
-        'slot_time': slot,
-        'visit_type': visitType,
-        'complaint': complaint,
-        'status': status,
-        'created_at': now.toIso8601String(),
-      });
-    }
-
-    await addAppointment(
-      petId: miloId,
-      slot: '09:00',
-      visitType: AppointmentModel.visitTypeCheckup,
-      complaint: 'Pemeriksaan rutin',
-      status: AppointmentModel.statusScheduled,
-    );
-    await addAppointment(
-      petId: lunaId,
-      slot: '10:20',
-      visitType: AppointmentModel.visitTypeVaccination,
-      complaint: 'Vaksinasi tahunan',
-      status: AppointmentModel.statusDone,
-    );
-    await addAppointment(
-      petId: babuId,
-      slot: '13:40',
-      visitType: AppointmentModel.visitTypeCheckup,
-      complaint: 'Nafsu makan menurun',
-      status: AppointmentModel.statusScheduled,
-    );
-
-    Future<void> addRecord({
-      required int petId,
-      required DateTime examDate,
-      required String complaint,
-      required String diagnosis,
-      required String notes,
-      required String vaccineType,
-      DateTime? vaccineDate,
-    }) {
-      return db.insert('medical_records', <String, Object?>{
-        'pet_id': petId,
-        'exam_date': isoDate(examDate),
-        'complaint': complaint,
-        'diagnosis': diagnosis,
-        'notes': notes,
-        'vaccine_type': vaccineType,
-        'vaccine_date': vaccineDate != null ? isoDate(vaccineDate) : null,
-        'created_at': now.toIso8601String(),
-      });
-    }
-
-    await addRecord(
-      petId: miloId,
-      examDate: today.subtract(const Duration(days: 14)),
-      complaint: 'Nafsu makan menurun',
-      diagnosis: 'Kondisi umum baik',
-      notes: 'Pantau nafsu makan dan aktivitas.',
-      vaccineType: MedicalRecordModel.vaccineDose1,
-      vaccineDate: today.subtract(const Duration(days: 14)),
-    );
-    await addRecord(
-      petId: lunaId,
-      examDate: today.subtract(const Duration(days: 300)),
-      complaint: 'Kontrol tahunan',
-      diagnosis: 'Sehat',
-      notes: 'Lanjutkan vaksinasi tahunan.',
-      vaccineType: MedicalRecordModel.vaccineDose3,
-      vaccineDate: today.subtract(const Duration(days: 300)),
-    );
-    await addRecord(
-      petId: cikoId,
-      examDate: today.subtract(const Duration(days: 5)),
-      complaint: 'Pemeriksaan rutin',
-      diagnosis: 'Sehat',
-      notes: 'Tidak ada tindakan lanjutan.',
-      vaccineType: MedicalRecordModel.vaccineDose2,
-      vaccineDate: today.subtract(const Duration(days: 5)),
-    );
-    await addRecord(
-      petId: pikoId,
-      examDate: today.subtract(const Duration(days: 358)),
-      complaint: 'Vaksinasi rutin',
-      diagnosis: 'Sehat',
-      notes: 'Booster tahunan berikutnya dijadwalkan otomatis.',
-      vaccineType: MedicalRecordModel.vaccineDose3,
-      vaccineDate: today.subtract(const Duration(days: 358)),
     );
   }
 

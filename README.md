@@ -155,4 +155,6 @@ Panduan uji manual tersedia di [`rencana_uji_manual_t1_vet_care.md`](rencana_uji
 
 ## Video demo
 
-Tambahkan tautan video demo berdurasi 3–5 menit di sini setelah video diunggah. Demo sebaiknya mencakup CRUD pasien, booking dan validasi slot, janji temu hari ini, catatan pemeriksaan/vaksin, serta jadwal vaksin otomatis.
+[Tonton video demo VetCare](https://www.loom.com/share/08581455f3e2400d9e887947ba0deb73)
+
+Demo mencakup CRUD pasien, booking dan validasi slot, janji temu hari ini, catatan pemeriksaan/vaksin, serta jadwal vaksin otomatis.
